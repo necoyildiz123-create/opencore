@@ -1,23 +1,44 @@
-# opencore
-An open-source project built to make useful tools and resources accessible to everyone
 OpenCore
 Free tools. Open access. Built by the community.
 
-OpenCore is an open-source project bringing together simple, useful tools in one place.
+OpenCore is a collection of simple, free tools designed to make everyday digital tasks easier.
 
-The goal is to make everyday tasks easier by providing free, accessible tools without unnecessary complexity.
+Our goal is to bring useful productivity and developer utilities together in one accessible place.
 
-Features
-Text utilities
-Password generator
-JSON formatter and validator
-URL encoder and decoder
-Developer productivity tools
-Our Mission
-We want to build a collection of practical tools that anyone can use, improve, and contribute to.
+✨ Features
+📝 Word Counter – Count words and characters.
+🔧 JSON Formatter – Format and validate JSON.
+🔐 Password Generator – Generate random passwords locally.
+📱 Responsive Design – Works on desktop, tablet and mobile.
+🌍 Open Source – Free to use and contribute to.
+🚀 Getting Started
 
-Open Source
-OpenCore is intended to be free and open source. Contributions, suggestions, and feedback are welcome.
+Visit the live website:
 
-Licence
-This project is intended to use the MIT Licence.
+https://YOUR-USERNAME.github.io/opencore/
+
+Or run it locally:
+
+Clone this repository.
+Open the project folder.
+Open index.html in your browser.
+🛠️ Technologies
+HTML5
+CSS3
+JavaScript
+GitHub Pages
+🤝 Contributing
+
+Contributions are welcome!
+
+If you have an idea, discover a bug, or want to improve an existing feature, feel free to open an issue or submit a pull request.
+
+🎯 Our Mission
+
+We want to make useful digital tools accessible to everyone without unnecessary complexity, subscriptions, or barriers.
+
+📄 Licence
+
+This project is licensed under the MIT License.
+
+OpenCore — Built for everyone.

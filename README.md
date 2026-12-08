@@ -15,7 +15,7 @@ Our goal is to bring useful productivity and developer utilities together in one
 
 Visit the live website:
 
-https://YOUR-USERNAME.github.io/opencore/
+https://necoyildiz123-create.github.io/opencore/
 
 Or run it locally:
 

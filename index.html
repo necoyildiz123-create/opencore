@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OpenCore - Free open-source productivity and developer tools.">
+  <title>OpenCore | Free Online Tools</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #f4f6ff;
+    }
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #27304a;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #8b9cff; }
+    main { max-width: 1000px; margin: auto; padding: 65px 22px; }
+    .hero { text-align: center; margin-bottom: 45px; }
+    .hero h1 { font-size: clamp(36px, 7vw, 58px); margin-bottom: 12px; }
+    .hero p { color: #aab3cc; line-height: 1.7; }
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #151d32;
+      border: 1px solid #293451;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 12px;
+      padding: 12px;
+      background: #0b1020;
+      color: white;
+      border: 1px solid #384461;
+      border-radius: 8px;
+      resize: vertical;
+    }
+    button {
+      background: #7185ff;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 15px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #596fe9; }
+    .result { color: #aebcff; overflow-wrap: anywhere; }
+    footer {
+      text-align: center;
+      color: #929db7;
+      padding: 30px;
+      border-top: 1px solid #27304a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">OpenCore</div>
+    <span>Open source. Free forever.</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Welcome to OpenCore.</h1>
+      <p>Simple, useful and free tools for everyone.</p>
+    </section>
+
+    <section class="tools">
+      <article class="card">
+        <h2>📝 Word Counter</h2>
+        <p>Count words and characters instantly.</p>
+        <textarea id="text" placeholder="Type or paste your text..."></textarea>
+        <p class="result" id="count">Words: 0 | Characters: 0</p>
+      </article>
+
+      <article class="card">
+        <h2>🔧 JSON Formatter</h2>
+        <p>Format and validate JSON data.</p>
+        <textarea id="json" placeholder='{"hello":"world"}'></textarea>
+        <button onclick="formatJSON()">Format JSON</button>
+        <p class="result" id="jsonResult" aria-live="polite"></p>
+      </article>
+
+      <article class="card">
+        <h2>🔐 Password Generator</h2>
+        <p>Generate a random password locally.</p>
+        <button onclick="generatePassword()">Generate password</button>
+        <p class="result" id="password" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    OpenCore — Built for everyone. Open source.
+  </footer>
+
+  <script>
+    const text = document.getElementById("text");
+
+    text.addEventListener("input", () => {
+      const value = text.value.trim();
+      const words = value ? value.split(/\s+/).length : 0;
+      document.getElementById("count").textContent =
+        `Words: ${words} | Characters: ${text.value.length}`;
+    });
+
+    function formatJSON() {
+      const output = document.getElementById("jsonResult");
+      try {
+        const parsed = JSON.parse(document.getElementById("json").value);
+        document.getElementById("json").value =
+          JSON.stringify(parsed, null, 2);
+        output.textContent = "Valid JSON!";
+      } catch {
+        output.textContent = "Invalid JSON. Please check your input.";
+      }
+    }
+
+    function generatePassword() {
+      const chars =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+      const values = new Uint32Array(20);
+      crypto.getRandomValues(values);
+      const password = Array.from(values, n => chars[n % chars.length]).join("");
+      document.getElementById("password").textContent = password;
+    }
+  </script>
+</body>
+</html>
